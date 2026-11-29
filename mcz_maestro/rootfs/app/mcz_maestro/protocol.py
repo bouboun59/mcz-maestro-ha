@@ -42,8 +42,10 @@ STOVE_STATES: dict[int, tuple[str, bool]] = {
     31: ("Marche", True),
     40: ("Extinction", False),
     41: ("Refroidissement en cours", False),
-    42: ("Nettoyage basse p.", False),
-    43: ("Nettoyage haute p.", False),
+    # Nettoyage périodique du brasier (~toutes les 30 min, 15–30 s) pendant la chauffe :
+    # le poêle reste allumé, ne pas le signaler éteint (sinon power/hvac_mode basculent à OFF).
+    42: ("Nettoyage basse p.", True),
+    43: ("Nettoyage haute p.", True),
     44: ("Debloquage vis sans fin", False),
     45: ("AUTO ECO", True),
     46: ("Standby", True),
@@ -378,7 +380,7 @@ def parse_info_frame(message: str) -> tuple[dict[str, Any], dict[str, Any]]:
         modern["power"] = "ON" if running else "OFF"
         modern["alarm"] = "ON" if 50 <= code <= 69 else "OFF"
         modern["diagnostics"] = "ON" if code in (30, 48) else "OFF"
-        if code == 0 or 40 <= code <= 44 or code >= 48:
+        if code == 0 or code in (40, 41, 44) or code >= 48:
             modern["hvac_action"] = "off"
         elif code in (45, 46):
             modern["hvac_action"] = "idle"
