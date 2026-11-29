@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- **Nettoyage du brasier** (états 42 « Nettoyage basse p. » et 43 « Nettoyage haute p. ») : le poêle reste signalé allumé. Avant, ce nettoyage périodique (~toutes les 30 min, 15–30 s) faisait passer `power`, `hvac_mode` et `hvac_action` à OFF pendant la chauffe, ce qui déclenchait les automatisations à tort
+
 ## 1.2.0
 
 Protocole revérifié champ par champ sur l'application MCZ Maestro officielle.

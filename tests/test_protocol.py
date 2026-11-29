@@ -21,6 +21,20 @@ def test_parse_basic():
     assert legacy["Etat du poele"] == "Puissance 1"
 
 
+def test_brazier_cleaning_keeps_stove_on():
+    # 42/43 = nettoyage périodique du brasier pendant la chauffe : le poêle reste allumé
+    for code, label in ((42, "Nettoyage basse p."), (43, "Nettoyage haute p.")):
+        m, _ = P.parse_info_frame(_frame(i1=code))
+        assert m["stove_state"] == label
+        assert m["power"] == "ON" and m["hvac_mode"] == "heat" and m["hvac_action"] == "heating"
+
+
+def test_shutdown_is_off():
+    for code in (0, 40, 41, 44):
+        m, _ = P.parse_info_frame(_frame(i1=code))
+        assert m["power"] == "OFF" and m["hvac_action"] == "off"
+
+
 def test_alarm():
     m, _ = P.parse_info_frame(_frame(i1=51))
     assert m["alarm"] == "ON" and m["power"] == "OFF"
