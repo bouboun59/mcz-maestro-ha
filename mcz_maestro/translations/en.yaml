@@ -48,6 +48,9 @@ configuration:
     name: MQTT user
   mqtt_password:
     name: MQTT password
+  mqtt_protocol:
+    name: MQTT protocol version
+    description: "5 (default, required by Home Assistant) or 3.1.1 for an old broker that does not support MQTT 5"
   discovery:
     name: HA MQTT discovery
   discovery_prefix:

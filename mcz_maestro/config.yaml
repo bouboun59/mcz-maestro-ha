@@ -1,5 +1,5 @@
 name: MCZ Maestro HA
-version: "1.2.1"
+version: "1.3.0"
 slug: mcz_maestro_ha
 description: Poêle MCZ Maestro (classique) dans Home Assistant — mode local ou cloud, découverte MQTT automatique
 url: https://github.com/bouboun59/mcz-maestro-ha
@@ -22,6 +22,7 @@ options:
   ducted_fans: 0
   hydro: false
   adaptive: false
+  mqtt_protocol: "5"
   min_temp: 5
   max_temp: 35
   discovery: true
@@ -54,6 +55,7 @@ schema:
   mqtt_port: port?
   mqtt_user: str?
   mqtt_password: password?
+  mqtt_protocol: list(5|3.1.1)
   discovery: bool
   discovery_prefix: str
   base_topic: str

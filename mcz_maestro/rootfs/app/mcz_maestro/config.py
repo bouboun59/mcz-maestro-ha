@@ -35,6 +35,7 @@ class Config:
     mqtt_port: int = 1883
     mqtt_user: str = ""
     mqtt_password: str = ""
+    mqtt_protocol: str = "5"               # 5 | 3.1.1
     base_topic: str = "mcz_maestro"
     discovery: bool = True
     discovery_prefix: str = "homeassistant"
@@ -58,6 +59,13 @@ class Config:
             raise ValueError("Mode cloud : cloud_serial et cloud_mac sont obligatoires")
         if not self.mqtt_host:
             raise ValueError("Aucun broker MQTT (ni option mqtt_host, ni service MQTT Supervisor)")
+        self.mqtt_protocol = str(self.mqtt_protocol).strip().lower().lstrip("v")
+        if self.mqtt_protocol in ("5", "5.0"):
+            self.mqtt_protocol = "5"
+        elif self.mqtt_protocol in ("3.1.1", "311", "3"):
+            self.mqtt_protocol = "3.1.1"
+        else:
+            raise ValueError("mqtt_protocol doit valoir '5' ou '3.1.1'")
         self.device_id = re.sub(r"[^a-z0-9_]", "_", self.device_id.lower()) or "poele"
         self.refresh_interval = max(5.0, float(self.refresh_interval))
         self.unavailable_after = max(float(self.unavailable_after), self.refresh_interval * 3)
