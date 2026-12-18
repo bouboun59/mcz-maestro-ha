@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- **MQTT 5** : l'app se connecte désormais au broker en MQTT 5 (au lieu de 3.1.1), la version exigée par Home Assistant. Nouvelle option `mqtt_protocol` (`5` par défaut, `3.1.1` pour un ancien broker externe qui ne gère pas MQTT 5)
+
 ## 1.2.1
 
 - **Nettoyage du brasier** (états 42 « Nettoyage basse p. » et 43 « Nettoyage haute p. ») : le poêle reste signalé allumé. Avant, ce nettoyage périodique (~toutes les 30 min, 15–30 s) faisait passer `power`, `hvac_mode` et `hvac_action` à OFF pendant la chauffe, ce qui déclenchait les automatisations à tort

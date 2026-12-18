@@ -44,8 +44,9 @@ class Gateway:
         self._stop = threading.Event()
 
         # ---- MQTT
+        protocol = mqtt.MQTTv5 if cfg.mqtt_protocol == "5" else mqtt.MQTTv311
         self.mqtt = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,
-                                client_id=f"mcz-maestro-ha-{self.uid}")
+                                client_id=f"mcz-maestro-ha-{self.uid}", protocol=protocol)
         if cfg.mqtt_user:
             self.mqtt.username_pw_set(cfg.mqtt_user, cfg.mqtt_password or None)
         self.mqtt.will_set(self.t_bridge, "offline", qos=1, retain=True)
@@ -67,7 +68,7 @@ class Gateway:
         if reason_code.is_failure:
             _LOG.error("MQTT : connexion refusée (%s)", reason_code)
             return
-        _LOG.info("MQTT : connecté à %s:%s", self.cfg.mqtt_host, self.cfg.mqtt_port)
+        _LOG.info("MQTT %s : connecté à %s:%s", self.cfg.mqtt_protocol, self.cfg.mqtt_host, self.cfg.mqtt_port)
         client.publish(self.t_bridge, "online", qos=1, retain=True)
         client.subscribe(f"{self.t_set}#", qos=1)
         client.subscribe(self.t_raw, qos=1)

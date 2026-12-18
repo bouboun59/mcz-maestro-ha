@@ -36,6 +36,9 @@ cloud_mac: "AABBCCDDEEFF"
 
 Le broker MQTT est récupéré automatiquement depuis l'add-on Mosquitto : laissez `mqtt_host` vide.
 
+L'app se connecte au broker en **MQTT 5** (option `mqtt_protocol`, valeur par défaut `5`), la version exigée par
+Home Assistant. Mettez `3.1.1` uniquement si vous utilisez un ancien broker externe qui ne gère pas MQTT 5.
+
 ## Entités créées
 
 - `climate` : marche/arrêt, consigne (pas de 0,5 °C), température ambiante, ventilation ambiance
